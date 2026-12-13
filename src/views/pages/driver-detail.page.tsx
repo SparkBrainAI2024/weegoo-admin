@@ -367,7 +367,6 @@ export default function DriverDetailsPage() {
                         {/* ---- Basic Info / Vehicle Info sub-tabs ---- */}
                         <Tabs value={infoSubTab} onChange={(_, v) => setInfoSubTab(v)}>
                             <Tab label="Basic Information" value="basic" />
-                            <Tab label="Vehicle Information" value="vehicle" />
                         </Tabs>
                     </Box>
 
