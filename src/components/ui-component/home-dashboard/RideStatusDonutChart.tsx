@@ -34,14 +34,14 @@ const RideStatusDonutChart = () => {
         return <Skeleton variant="rounded" height={340} />;
     }
 
-    const { completed, cancelled, ongoing } = data.rideStatusChart;
-    const series = [completed, cancelled, ongoing];
-    const total = completed + cancelled + ongoing;
+    const { completed, cancelled, ongoing, upcoming } = data.rideStatusChart;
+    const series = [completed, cancelled, ongoing, upcoming];
+    const total = completed + cancelled + ongoing + upcoming;
 
     const options = {
         chart: { type: 'donut' as const },
-        labels: ['Completed', 'Cancelled', 'In Progress'],
-        colors: ['#336B29', '#911C34', '#A15408'],
+        labels: ['Completed', 'Cancelled', 'In Progress', 'Upcoming'],
+        colors: ['#336B29', '#911C34', '#A15408', '#FFC107'],
         legend: { show: false },
         dataLabels: { enabled: false },
         stroke: { width: 0 },
@@ -63,7 +63,8 @@ const RideStatusDonutChart = () => {
     const legendItems = [
         { label: 'Completed', value: completed, color: '#336B29' },
         { label: 'Cancelled', value: cancelled, color: '#911C34' },
-        { label: 'In Progress', value: ongoing, color: '#A15408' }
+        { label: 'In Progress', value: ongoing, color: '#A15408' },
+        { label: 'Upcoming', value: upcoming, color: '#FFC107' }
     ];
 
     return (

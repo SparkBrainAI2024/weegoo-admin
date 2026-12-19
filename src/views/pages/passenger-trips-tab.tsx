@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, Chip, Grid, InputAdornment, MenuItem, Select, Stack, TablePagination, TextField } from '@mui/material';
+import { Card, Chip, Grid, InputAdornment, MenuItem, Select, Stack, TablePagination, TextField } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import { useLazyQuery } from '@apollo/client/react';
 
@@ -138,7 +138,6 @@ const RiderTripsTab = ({ riderId }: Props) => {
                             </MenuItem>
                         ))}
                     </Select>
-                    <Button variant="contained">Export Trips</Button>
                 </Stack>
 
                 <DataTable columns={columns} rows={trips} loading={loading} getRowKey={(row) => row.id} />

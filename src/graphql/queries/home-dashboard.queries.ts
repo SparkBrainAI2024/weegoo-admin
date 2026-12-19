@@ -66,6 +66,7 @@ export interface RideStatusChartStats {
     ongoing: number;
     cancelled: number;
     completed: number;
+    upcoming: number;
 }
 
 export interface RideStatusChartResponse {
@@ -78,6 +79,7 @@ export const RIDE_STATUS_CHART_QUERY = gql`
             ongoing
             cancelled
             completed
+            upcoming
         }
     }
 `;
