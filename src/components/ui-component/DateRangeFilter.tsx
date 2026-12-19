@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button, Popover, Stack, Box } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { IconCalendar, IconChevronDown } from '@tabler/icons-react';
-import dayjs, { Dayjs } from 'dayjs';
+import { Dayjs } from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
@@ -81,7 +81,6 @@ export function DateRangeFilter({ value, onChange }: DateRangeFilterProps) {
                                 value={draft.endDate}
                                 onChange={(newVal) => setDraft((d) => ({ ...d, endDate: newVal }))}
                                 minDate={draft.fromDate ?? undefined}
-                                maxDate={dayjs()}
                             />
                         </Stack>
                     </LocalizationProvider>
