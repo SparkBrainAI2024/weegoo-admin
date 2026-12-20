@@ -32,7 +32,7 @@ const PageManagementPage = Loadable(lazy(() => import('views/pages/page-list')))
 const EmailTemplatePage = Loadable(lazy(() => import('views/pages/email-template-list')));
 const PaymentsPage = Loadable(lazy(() => import('views/pages/payments')));
 const ReportsPage = Loadable(lazy(() => import('views/pages/reports')));
-const OffersPage = Loadable(lazy(() => import('views/pages/offers')));
+// const OffersPage = Loadable(lazy(() => import('views/pages/offers')));
 const OffersDetailsPage = Loadable(lazy(() => import('views/pages/offers-detail')));
 const IssueDetailPage = Loadable(lazy(() => import('views/pages/issue.detail.page')));
 const DriverDetailsPage = Loadable(lazy(() => import('views/pages/driver-detail.page')));
@@ -71,10 +71,10 @@ const MainRoutes = {
             path: '/payments',
             element: <PaymentsPage />
         },
-        {
-            path: '/offers',
-            element: <OffersPage />
-        },
+        // {
+        //     path: '/offers',
+        //     element: <OffersPage />
+        // },
         {
             path: '/offers/:id',
             element: <OffersDetailsPage />
