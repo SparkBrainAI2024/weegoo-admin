@@ -1,5 +1,5 @@
 // assets
-import { IconCreditCard, IconGift, IconChartBar } from '@tabler/icons-react';
+import { IconCreditCard, IconChartBar } from '@tabler/icons-react';
 
 // types
 import { NavItemType } from 'types';
@@ -19,14 +19,14 @@ const operations: NavItemType = {
             icon: IconCreditCard,
             breadcrumbs: true
         },
-        {
-            id: 'offers',
-            title: 'Offers',
-            type: 'item',
-            url: '/offers',
-            icon: IconGift,
-            breadcrumbs: true
-        },
+        // {
+        //     id: 'offers',
+        //     title: 'Offers',
+        //     type: 'item',
+        //     url: '/offers',
+        //     icon: IconGift,
+        //     breadcrumbs: true
+        // },
         {
             id: 'reports',
             title: 'Reports',
