@@ -43,6 +43,7 @@ const ProfileSection = () => {
 
     const [selectedIndex, setSelectedIndex] = useState(-1);
     const { logout, user } = useAuth();
+
     const [open, setOpen] = useState(false);
     const displayName = user?.fullName || user?.email || '';
     const initials =
@@ -175,11 +176,8 @@ const ProfileSection = () => {
                                             <Stack>
                                                 <Stack direction="row" spacing={0.5} alignItems="center">
                                                     <Typography variant="h4">Good Morning,</Typography>
-                                                    <Typography component="span" variant="h4" sx={{ fontWeight: 400 }}>
-                                                        {user?.name}
-                                                    </Typography>
                                                 </Stack>
-                                                <Typography variant="subtitle2">Project Admin</Typography>
+                                                <Typography variant="subtitle2">{displayName || 'User'}</Typography>
                                             </Stack>
 
                                             <Divider />
