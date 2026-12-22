@@ -247,7 +247,7 @@ const RidesList = () => {
                     <Typography variant="h3" fontWeight={500} sx={{ fontSize: { xs: '1.25rem', sm: '1.5rem', md: undefined } }}>
                         All Rides
                     </Typography>
-                    <RideToggleFilter />
+                    {(import.meta.env.VITE_SUPPORTS_INSTANT ?? 'false') === 'true' && <RideToggleFilter />}
                 </Box>
                 <DataTable columns={columns} rows={rides} loading={loading} getRowKey={(row) => row._id} />
             </MainCard>
