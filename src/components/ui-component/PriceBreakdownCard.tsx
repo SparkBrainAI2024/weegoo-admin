@@ -48,7 +48,6 @@ const PricingBreakdownCard = ({ fare, paymentDetails, platformCommissionAmount, 
                 <Row label="Base Fare" value={formatCurrency(fare?.baseAmount)} />
                 <Row label="Distance" value={formatCurrency(fare?.distanceAmount)} />
                 {/* No separate "time-based" fare field in schema — trafficCongestionAmount shown instead */}
-                <Row label="Traffic / Congestion" value={formatCurrency(fare?.trafficCongestionAmount)} />
                 {fare?.discountAmount ? (
                     <Row
                         label={`Discount${fare.promoCodeName ? ` (${fare.promoCodeName})` : ''}`}
