@@ -50,9 +50,11 @@ const AdditionalInfoCard = ({ ride }: AdditionalInfoCardProps) => {
                         <Typography variant="body2">—</Typography>
                     )}
                 </Grid>
-                <Grid item xs={12}>
-                    <FieldAndFieldValue label="PROMO CODE" value={promoCode || '—'}></FieldAndFieldValue>
-                </Grid>
+                {(import.meta.env.VITE_SUPPORTS_INSTANT ?? 'false') === 'true' && (
+                    <Grid item xs={12}>
+                        <FieldAndFieldValue label="PROMO CODE" value={promoCode || '—'}></FieldAndFieldValue>
+                    </Grid>
+                )}
                 <Grid item xs={12}>
                     <RideDetailSubtitle label="NOTES"></RideDetailSubtitle>
                     {/* No notes field on Rides schema yet — static placeholder per earlier decision */}
