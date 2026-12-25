@@ -92,6 +92,7 @@ export type NavItemType = {
     breadcrumbs?: boolean;
     disabled?: boolean;
     chip?: ChipProps;
+    countBadge?: number | string;
     children?: NavItemType[];
     elements?: NavItemType[];
     search?: string;

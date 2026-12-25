@@ -56,6 +56,7 @@ export interface Pagination {
 export interface GetDriversQueryResult {
     getDrivers: {
         data: DriverListItem[];
+        totalPending: number;
         pagination: Pagination;
     };
 }
