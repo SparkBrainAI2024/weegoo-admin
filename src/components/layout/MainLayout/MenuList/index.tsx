@@ -1,4 +1,5 @@
-import { memo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
+import { useQuery } from '@apollo/client/react';
 
 // material-ui
 import { Theme } from '@mui/material/styles';
@@ -16,6 +17,8 @@ import useConfig from 'hooks/useConfig';
 
 import { HORIZONTAL_MAX_ITEM } from 'config';
 import { useGetMenu, useGetMenuMaster } from 'api/menu';
+import { GET_DRIVERS, GetDriversQueryResult } from 'graphql/queries/drivers.queries';
+import { GET_ISSUES } from 'graphql/queries/issues.queries';
 
 // types
 import { NavItemType } from 'types';
@@ -34,7 +37,31 @@ const MenuList = () => {
 
     const [selectedID, setSelectedID] = useState<string | undefined>('');
 
-    const [menuItems] = useState({ items: [...menuItem.items] });
+    const { data: driversData } = useQuery<GetDriversQueryResult>(GET_DRIVERS, {
+        variables: { input: { page: 0, limit: 1 } },
+        fetchPolicy: 'cache-and-network',
+        pollInterval: 60_000
+    });
+    const { data: issuesData } = useQuery(GET_ISSUES, {
+        variables: { input: { page: 0, limit: 1 } },
+        fetchPolicy: 'cache-and-network',
+        pollInterval: 60_000
+    });
+
+    const menuItems = useMemo(() => ({
+        items: menuItem.items.map((group) => ({
+            ...group,
+            children: group.children?.map((item) => {
+                if (item.id === 'drivers') {
+                    return { ...item, countBadge: driversData?.getDrivers?.totalPending ?? '—' };
+                }
+                if (item.id === 'reports') {
+                    return { ...item, countBadge: issuesData?.getIssues?.totalOpen ?? '—' };
+                }
+                return item;
+            })
+        }))
+    }), [driversData?.getDrivers?.totalPending, issuesData?.getIssues?.totalOpen]);
 
     // last menu-item to show in horizontal menu bar
     const lastItem = isHorizontal ? HORIZONTAL_MAX_ITEM : null;

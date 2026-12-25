@@ -65,15 +65,13 @@ const NavGroup = ({ item, lastItem, remItems, lastItemId, selectedID, setSelecte
     const openMini = Boolean(anchorEl);
 
     useEffect(() => {
-        if (lastItem) {
-            if (item.id === lastItemId) {
-                const localItem: any = { ...item };
-                const elements = remItems.map((ele: NavItemType) => ele.elements);
-                localItem.children = elements.flat(1);
-                setCurrentItem(localItem);
-            } else {
-                setCurrentItem(item);
-            }
+        if (lastItem && item.id === lastItemId) {
+            const localItem = { ...item };
+            const elements = remItems.map((ele: NavItemType) => ele.elements);
+            localItem.children = elements.flat(1);
+            setCurrentItem(localItem);
+        } else {
+            setCurrentItem(item);
         }
     }, [item, lastItem, menuOrientation, remItems, lastItemId]);
 

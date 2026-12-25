@@ -4,7 +4,7 @@ import { Link, matchPath, useLocation } from 'react-router-dom';
 // material-ui
 import { alpha, useTheme } from '@mui/material/styles';
 import Avatar from '@mui/material/Avatar';
-import ButtonBase from '@mui/material/ButtonBase';
+
 import Chip from '@mui/material/Chip';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
@@ -23,6 +23,7 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 // types
 import { MenuOrientation, ThemeMode } from 'types/config';
 import { LinkTarget, NavItemType } from 'types';
+import { Box } from '@mui/material';
 
 // ==============================|| SIDEBAR MENU LIST ITEMS ||============================== //
 
@@ -174,7 +175,7 @@ const NavItem = ({ item, level, isParents = false, setSelectedID }: NavItemProps
                                         textOverflow="ellipsis"
                                         variant={isSelected ? 'h5' : 'body1'}
                                         color="#E5E2E2"
-                                        width={"100%"}
+                                        width={'100%'}
                                     >
                                         {item.title}
                                     </Typography>
@@ -195,6 +196,16 @@ const NavItem = ({ item, level, isParents = false, setSelectedID }: NavItemProps
                         </Tooltip>
                     )}
 
+                    {item.countBadge !== undefined && drawerOpen && (
+                        <Box sx={{ width: 24, height: 24, flexShrink: 0, ml: 'auto', borderRadius: '50%', bgcolor: '#F44336', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700 }}>
+                            {item.countBadge}
+                        </Box>
+                    )}
+                    {item.countBadge !== undefined && !drawerOpen && (
+                        <Box title={`Count: ${item.countBadge}`} sx={{ position: 'absolute', right: 1, top: 2, width: 20, height: 20, borderRadius: '50%', bgcolor: '#F44336', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700 }}>
+                            {item.countBadge}
+                        </Box>
+                    )}
                     {drawerOpen && item.chip && (
                         <Chip
                             color={item.chip.color}
