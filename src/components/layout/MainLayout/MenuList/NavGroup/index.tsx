@@ -67,8 +67,7 @@ const NavGroup = ({ item, lastItem, remItems, lastItemId, selectedID, setSelecte
     useEffect(() => {
         if (lastItem && item.id === lastItemId) {
             const localItem = { ...item };
-            const elements = remItems.map((ele: NavItemType) => ele.elements);
-            localItem.children = elements.flat(1);
+            localItem.children = remItems.flatMap((ele: NavItemType) => ele.elements ?? []);
             setCurrentItem(localItem);
         } else {
             setCurrentItem(item);
